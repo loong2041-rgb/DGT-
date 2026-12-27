@@ -1,5 +1,5 @@
 // DGT Master Offline Service Worker (iOS / iPadOS / Desktop PWA)
-const CACHE_NAME = 'dgt-master-v7-2026';
+const CACHE_NAME = 'dgt-master-v8-2026';
 
 const PRECACHE_URLS = [
   './',
