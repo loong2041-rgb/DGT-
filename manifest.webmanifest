@@ -1,0 +1,26 @@
+{
+  "name": "DGT Master · 西班牙驾照 Permiso B 备考通",
+  "short_name": "DGT Master",
+  "description": "西班牙 DGT Permiso B 理论考试英/西双语互动学习软件，支持三端离线刷题与 GitHub 私有库自动同步",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b5ed7",
+  "theme_color": "#0b5ed7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

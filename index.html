@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DGT Master · 西班牙驾照 Permiso B 三端备考通</title>
+  <meta name="description" content="西班牙 DGT Permiso B 理论考试英/西双语学习软件，支持 iPhone/iPad/电脑 PWA 离线使用与 GitHub 私有仓库自动含图同步" />
+  <meta name="theme-color" content="#0b5ed7" />
+  <!-- iOS / iPadOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DGT Master" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop & iPad Landscape / Slide Drawer on Mobile) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">DGT</div>
+        <div>
+          <div class="brand-title">DGT Master</div>
+          <div class="brand-sub">Permiso B · 三端同步版</div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="关闭菜单">✕</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">备考仪表盘</span>
+          <span class="nav-pill" id="navPassBadge">--%</span>
+        </button>
+        <button class="nav-item" data-view="textbook">
+          <span class="nav-icon">📘</span>
+          <span class="nav-label">17章教材 &amp; 实验室</span>
+        </button>
+        <button class="nav-item" data-view="signs">
+          <span class="nav-icon">🚦</span>
+          <span class="nav-label">路标图鉴 &amp; 易混PK</span>
+        </button>
+        <button class="nav-item" data-view="sprint">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">章节刷题冲刺</span>
+          <span class="nav-pill" id="navBankCount">260+</span>
+        </button>
+        <button class="nav-item" data-view="mock">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">30题全真模拟考</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">错题本 &amp; 间隔复习</span>
+          <span class="nav-pill warn" id="navDueBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="glossary">
+          <span class="nav-icon">🔤</span>
+          <span class="nav-label">三语词典 &amp; 陷阱词</span>
+        </button>
+        <button class="nav-item" data-view="data">
+          <span class="nav-icon">☁️</span>
+          <span class="nav-label">同步 / 录题 / 教程</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="exam-rule-chip">
+          <strong>DGT 规则</strong>：30 题 · 30 分钟 · 最多错 3 题
+        </div>
+        <div class="quick-controls">
+          <button class="chip-btn" id="themeToggleBtn" title="切换深浅色主题">🌙 深色</button>
+          <button class="chip-btn" id="ttsTestBtn" title="测试语音朗读">🔊 朗读</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile drawer backdrop -->
+    <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="打开菜单">☰</button>
+          <div class="page-heading">
+            <h1 id="pageTitle">备考仪表盘</h1>
+            <p id="pageSubtitle">西班牙 DGT Permiso B 理论考试全链路备考系统</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="sync-pill" id="topbarSyncBtn" title="点击立即同步或配置 GitHub 三端同步">
+            <span class="sync-dot" id="topbarSyncDot"></span>
+            <span id="topbarSyncText">未配置云同步</span>
+          </button>
+          <div class="lang-switch" role="group" aria-label="考题语言切换">
+            <button class="lang-btn active" data-lang="en">EN 英文题</button>
+            <button class="lang-btn" data-lang="es">ES 西语题</button>
+          </div>
+          <label class="toggle-inline" title="在刷题时显示中文题干辅助翻译">
+            <input type="checkbox" id="showZhStemToggle" checked />
+            <span>中文辅助</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Views rendered dynamically -->
+      </main>
+    </div>
+
+    <!-- iPhone / Mobile Native-feel Bottom Tab Bar -->
+    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="移动端快捷导航">
+      <button class="mtab active" data-view="dashboard"><span>📊</span><small>仪表盘</small></button>
+      <button class="mtab" data-view="sprint"><span>⚡</span><small>刷题</small></button>
+      <button class="mtab" data-view="mock"><span>📝</span><small>模考</small></button>
+      <button class="mtab" data-view="mistakes"><span>🎯</span><small>错题</small></button>
+      <button class="mtab" data-view="data"><span>☁️</span><small>同步</small></button>
+    </nav>
+  </div>
+
+  <!-- Toast & Modal container -->
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- Data scripts (works on file://, localhost, and GitHub Pages!) -->
+  <script defer src="./data/signs.js"></script>
+  <script defer src="./data/textbook.js"></script>
+  <script defer src="./data/glossary.js"></script>
+  <script defer src="./data/glossary_extra.js"></script>
+  <script defer src="./data/questions_ref59.js"></script>
+  <script defer src="./data/questions_bank_a.js"></script>
+  <script defer src="./data/questions_bank_b.js"></script>
+  <script defer src="./data/questions_bank_c.js"></script>
+  <script defer src="./data/questions_dgt_bilingual.js"></script>
+  <script defer src="./data/questions_dgt_revista_en.js"></script>
+  <script defer src="./data/questions_dgt_es_mega.js"></script>
+
+  <!-- Core & Sync & UI modules -->
+  <script defer src="./js/stats.js"></script>
+  <script defer src="./js/image_compress.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/github_sync.js"></script>
+  <script defer src="./js/tts.js"></script>
+  <script defer src="./js/ui_dashboard.js"></script>
+  <script defer src="./js/ui_textbook.js"></script>
+  <script defer src="./js/ui_signs.js"></script>
+  <script defer src="./js/ui_quiz.js"></script>
+  <script defer src="./js/ui_mistakes.js"></script>
+  <script defer src="./js/ui_custom.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
