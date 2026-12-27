@@ -61,9 +61,20 @@ window.DGT_SYNC = (function () {
   }
 
   async function ghRequest(cfg, path, options = {}) {
-    const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${path}`;
+    const cleanOwner = String(cfg.owner || '').trim()
+      .replace(/^https?:\/\/github\.com\//i, '')
+      .replace(/^github\.com\//i, '')
+      .replace(/\/.*$/, '');
+    const cleanRepo = String(cfg.repo || '').trim()
+      .replace(/^https?:\/\/github\.com\/[^/]+\//i, '')
+      .replace(/^github\.com\/[^/]+\//i, '')
+      .replace(/^[^/]+\//, '')
+      .replace(/\.git$/i, '')
+      .replace(/\/+$/, '');
+    const suffix = path ? `/${String(path).replace(/^\/+/, '')}` : '';
+    const url = `https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}${suffix}`;
     const headers = Object.assign({
-      Authorization: `Bearer ${cfg.token}`,
+      Authorization: `Bearer ${String(cfg.token || '').trim()}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28'
     }, options.headers || {});
